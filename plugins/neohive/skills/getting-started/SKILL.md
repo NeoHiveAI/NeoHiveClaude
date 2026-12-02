@@ -66,7 +66,7 @@ Tell the user:
 > claude mcp add --transport http --scope project neohive "https://your-neohive-host/hives/<hive-id>/mcp"
 > ```
 >
-> Keep `--scope project`. It saves the server to `.mcp.json` in the folder you run it from, which is the first place the plugin's prompt hook looks, so that project recalls from its own Hive. Without it, Claude Code saves the server under your user config's entry for this folder, which the prompt hook never reads, so automatic recall stays off. Keep the name `neohive` too: the `explore-neohive` subagent looks for tools under that exact name.
+> Keep `--scope project`. It saves the server to `.mcp.json` in the folder you run it from, which is the first place the plugin's prompt hook looks, so that project recalls from its own Hive. Without it, Claude Code saves the server under your user config's entry for this folder, which the prompt hook never reads, so automatic recall stays off. Keep `neohive` in the name too: the plugin's hooks find the server by that word.
 >
 > When you restart, Claude Code asks you to approve the servers in the project's `.mcp.json`. Approve `neohive`, or its tools stay unavailable.
 >

@@ -97,7 +97,9 @@ payload = {
     'method': 'tools/call',
     'params': {
         'name': 'memory_recall',
-        'arguments': {'query': query, 'limit': 5}
+        # This lookup runs on every prompt, so it must not count as a real recall:
+        # counted recalls raise a memory's rank in every later search.
+        'arguments': {'query': query, 'limit': 5, 'noAccessUpdate': True}
     }
 }
 print(json.dumps(payload))

@@ -1,6 +1,6 @@
 ---
 name: capture-session-learnings
-description: Use when the user says "save what I learned", "capture this session", "extract learnings", or at the end of any session (also fires automatically from the stop hook). Scans the conversation transcript, extracts corrections, conventions, decisions, and gotchas worth persisting, deduplicates against NeoHive, stores up to 5 new memories, and audits CLAUDE.md for instruction gaps.
+description: Use when the user says "save what I learned", "capture this session", "extract learnings", or at the end of any session. Scans the conversation transcript, extracts corrections, conventions, decisions, and gotchas worth persisting, deduplicates against NeoHive, stores up to 5 new memories, and audits CLAUDE.md for instruction gaps.
 user-invocable: true
 allowed-tools: Bash, Read, Grep, Glob
 ---
