@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook — nudges the model toward mcp__neohive__memory_recall
+# PreToolUse hook — nudges the model toward NeoHive's memory_recall tool
 # when it calls Glob/Grep inside a project that has a NeoHive MCP server
 # configured in a project-rooted .mcp.json.
 #
@@ -69,7 +69,7 @@ if [ -z "$HIVE_HINT" ]; then
   exit 0
 fi
 
-REMINDER="This directory is indexed by NeoHive. Prefer mcp__neohive__memory_recall (semantic search over embedded source) before falling back to Glob/Grep — it returns the most relevant files in a single call, uses far less context than a tree walk, and covers the same content. For multi-file exploration, spawn the bundled explore-neohive subagent instead of Explore. Use Glob/Grep when you need exact-string matching (e.g. a unique symbol or import path) or for files created in this session that the index doesn't yet cover."
+REMINDER="This directory is indexed by NeoHive. Prefer the NeoHive memory_recall tool (semantic search over embedded source) before falling back to Glob/Grep — it returns the most relevant files in a single call, uses far less context than a tree walk, and covers the same content. For multi-file exploration, spawn the bundled explore-neohive subagent instead of Explore. Use Glob/Grep when you need exact-string matching (e.g. a unique symbol or import path) or for files created in this session that the index doesn't yet cover."
 
 if [ "${NEOHIVE_PRETOOL_STRICT:-}" = "1" ]; then
   REMINDER="$REMINDER" python3 -c "

@@ -98,7 +98,9 @@ except Exception:
 # ── Step 3: Call memory_recall ────────────────────────────────────────
 PAYLOAD=$(python3 -c "
 import sys, json
-args = {'query': sys.argv[1], 'limit': 8}
+# This lookup runs on every prompt, so it must not count as a real recall:
+# counted recalls raise a memory's rank in every later search.
+args = {'query': sys.argv[1], 'limit': 8, 'noAccessUpdate': True}
 index = sys.argv[2]
 if index:
     args['index'] = index

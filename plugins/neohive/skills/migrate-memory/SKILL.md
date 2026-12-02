@@ -94,22 +94,16 @@ For each candidate, assign:
 
 **Tags:** 3–6 domain-specific terms someone would search for.
 
-## Phase 4 — Pick a target Index
+## Phase 4 — Check the Hive is reachable
 
-Call `list_indexes`. Report the list with descriptions. Then use `AskUserQuestion`:
-
-- **Header:** "Target Index"
-- **Question:** "Which Index should these memories land in?"
-- Options: dynamically populated from `list_indexes`, with `(Recommended)` suffix on the Index whose description best matches the project (e.g. an Index whose description names the repo's primary language or domain)
-
-If only one Index exists, skip the question and announce "Using the only available Index: <name>".
+Call `list_indexes` to confirm the NeoHive server answers. Do not ask the user to pick an Index. `memory_store` has no Index setting and always writes to the Hive's Knowledge Index. If the user asks for a different Index, explain that migrated memories always go to the Knowledge Index. Announce "Memories will be stored in this Hive's Knowledge Index."
 
 ## Phase 5 — Preview and confirm
 
 Build a preview table of **only the `project`-scoped candidates**. Show count summary at top. Use this exact format:
 
 ```
-Ready to migrate N project-scoped memories to index `<index-name>`.
+Ready to migrate N project-scoped memories to this Hive's Knowledge Index.
 (Skipping M user-scoped + K ambiguous candidates — see below.)
 
 ┌─────┬──────────────┬───────┬────────────────────────────────────────────────────┐
@@ -129,7 +123,7 @@ Skipped as ambiguous (migrate manually if you want these):
 Then ask via `AskUserQuestion`:
 
 - **Header:** "Confirm migration"
-- **Question:** "Migrate these N memories to `<index>`?"
+- **Question:** "Migrate these N memories to the Knowledge Index?"
 - Options: `Yes, migrate all (Recommended)`, `Yes, but let me exclude some first`, `No, abort migration`, `Re-classify the ambiguous ones`
 
 If "exclude some first": ask the user to name numbers to drop, then re-preview.
@@ -148,7 +142,6 @@ For each approved candidate:
     - **Weak/partial match:** store anyway — adds a new semantic angle.
     - **No match:** store.
 3. Call `memory_store` with:
-    - `index`: the chosen Index
     - `content`: the candidate content (full, not truncated)
     - `type`, `tags`, `importance` from Phase 3
     - `metadata`: `{"source": "migrate-memory", "origin_file": "<path>", "origin_line": <line>}`

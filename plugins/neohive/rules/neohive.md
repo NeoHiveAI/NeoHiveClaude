@@ -1,5 +1,5 @@
 ---
-version: '1.8.0'
+version: '1.9.0'
 managed_by: neohive-plugin
 ---
 
@@ -40,12 +40,12 @@ Examples of when to pick `explore-neohive`:
 
 Stick with the built-in `Explore` only when:
 
-- The project has no NeoHive instance reachable (no `mcp__neohive__*` tools available), or
+- The project has no NeoHive instance reachable (no NeoHive `memory_recall` tool available), or
 - You need an exact-symbol search that semantic recall has already missed in this session.
 
 **Other subagents (implementation, general-purpose, etc.):** The MCP tool list is inherited by subagents you spawn, but **the directives in this rules file are not.** When the work touches an indexed area of the codebase, include in the subagent's prompt:
 
-> "This project has a NeoHive instance with indexed code/knowledge. Before file exploration, call `mcp__neohive__memory_recall` (or `mcp__neohive__memory_context` if you're starting fresh) with an affirmative description of what you're looking for. Use Glob/Grep/Read only for precise line numbers or files the Index doesn't cover."
+> "This project has a NeoHive instance with indexed code/knowledge. Before file exploration, call the NeoHive `memory_recall` tool (or `memory_context` if you're starting fresh) with an affirmative description of what you're looking for. Use Glob/Grep/Read only for precise line numbers or files the Index doesn't cover."
 
 ## Discovering Indexes
 
@@ -91,7 +91,7 @@ The plugin ships these slash commands. Suggest them when the user's request matc
 - `/neohive:getting-started` — first-run setup (verify MCP, configure auth, generate topology block, migrate memory, enable helpers). Run once per machine.
 - `/neohive:load-context` — pre-load relevant memory for the current task via `memory_context`. Run at the start of every session.
 - `/neohive:generate-claude-md` — survey connected Indexes and write a project-specific topology block into `./CLAUDE.md`. Re-run when Indexes are added, removed, or renamed.
-- `/neohive:capture-session-learnings` — end-of-session extraction of corrections, conventions, decisions, and insights into NeoHive. Also fires automatically from the stop hook.
+- `/neohive:capture-session-learnings` — end-of-session extraction of corrections, conventions, decisions, and insights into NeoHive.
 - `/neohive:migrate-memory` — scan local `CLAUDE.md` / `AGENTS.md` / `.claude/rules` and import project-scoped entries into an index.
 - `/neohive:design-codebase-docs` — Socratic design of a documentation standard, save to NeoHive, validate with sample pages.
 - `/neohive:enable-smart-prompts` — install a smarter UserPromptSubmit hook that rewrites prompts with a small model before querying NeoHive.
